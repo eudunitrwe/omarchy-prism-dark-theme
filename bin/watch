@@ -1,6 +1,6 @@
 #!/bin/bash
-# Watch the background link and recolor Tokyo Prism after every wallpaper change.
-T="$HOME/.config/omarchy/themes/tokyo-prism"
+# Watch the background link and recolor Prism Dark after every wallpaper change.
+T="$HOME/.config/omarchy/themes/prism-dark"
 DIR="$HOME/.local/state/omarchy/current"
 "$T/bin/apply"
 inotifywait -mq -e create,moved_to,attrib --format '%f' "$DIR" | while read -r f; do

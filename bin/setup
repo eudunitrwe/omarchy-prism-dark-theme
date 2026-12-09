@@ -1,7 +1,7 @@
 #!/bin/bash
-# Set up Tokyo Prism after cloning: copy the wallpapers of Omarchy's own themes
+# Set up Prism Dark after cloning: copy the wallpapers of Omarchy's own themes
 # into backgrounds/ (they are not in the repo), build any missing palettes, and
-# install and start tokyo-prism.service, which recolors the theme on every
+# install and start prism-dark.service, which recolors the theme on every
 # wallpaper change.
 set -eu
 T="$(cd "$(dirname "$0")/.." && pwd)"
@@ -28,19 +28,19 @@ echo "backgrounds: $(find "$T/backgrounds" -maxdepth 1 -type f | wc -l)"
 "$T/bin/build-palettes"
 
 mkdir -p "$HOME/.config/systemd/user"
-cp "$T/systemd/tokyo-prism.service" "$HOME/.config/systemd/user/"
+cp "$T/systemd/prism-dark.service" "$HOME/.config/systemd/user/"
 systemctl --user daemon-reload
-systemctl --user enable --now tokyo-prism.service
-systemctl --user restart tokyo-prism.service
+systemctl --user enable --now prism-dark.service
+systemctl --user restart prism-dark.service
 
 # Re-apply so the wallpapers just copied are used. Keep the current wallpaper if
 # there is one (right after `omarchy theme install` there is none yet).
 STATE="$HOME/.local/state/omarchy/current"
-if [[ $(cat "$STATE/theme.name" 2>/dev/null) == tokyo-prism ]]; then
+if [[ $(cat "$STATE/theme.name" 2>/dev/null) == prism-dark ]]; then
   if [[ -e $STATE/background ]]; then
     "$T/bin/apply"
   else
-    omarchy-theme-set tokyo-prism </dev/null
+    omarchy-theme-set prism-dark </dev/null
   fi
 fi
-echo "Tokyo Prism is set up."
+echo "Prism Dark is set up."

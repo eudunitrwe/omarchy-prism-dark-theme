@@ -1,4 +1,4 @@
-# Tokyo Prism
+# Prism Dark
 
 An Omarchy theme with Tokyo Night's colors that change to match the wallpaper.
 
@@ -10,7 +10,7 @@ its most vivid hue. Near-grey wallpapers keep Tokyo Night's own colors. Every
 palette passes Omarchy's contrast checks.
 
 When you change the wallpaper with the keyboard shortcut or the picker,
-`tokyo-prism.service` applies the new wallpaper's palette. Terminals, window
+`prism-dark.service` applies the new wallpaper's palette. Terminals, window
 borders, the bar and the other apps change color with it. The intros play the
 same way as in the original themes, and the looping animations show up as
 separate wallpapers whose names end in `-live`.
@@ -18,8 +18,8 @@ separate wallpapers whose names end in `-live`.
 ## Install
 
 ```bash
-omarchy theme install https://github.com/eudunitrwe/omarchy-tokyo-prism-theme
-~/.config/omarchy/themes/tokyo-prism/bin/setup
+omarchy theme install https://github.com/eudunitrwe/omarchy-prism-dark-theme
+~/.config/omarchy/themes/prism-dark/bin/setup
 ```
 
 `setup` copies the wallpapers from the themes in `/usr/share/omarchy/themes`.
@@ -27,12 +27,12 @@ The repo doesn't include them, because other artists made them. Then `setup`
 builds any missing palettes and starts the watcher. The watcher needs
 `inotify-tools`.
 
-`omarchy theme install` deletes `~/.config/omarchy/themes/tokyo-prism` if it
+`omarchy theme install` deletes `~/.config/omarchy/themes/prism-dark` if it
 already exists, before cloning.
 
 ## Your own wallpapers
 
-Put them in `~/.config/omarchy/backgrounds/tokyo-prism/`. A wallpaper without a
+Put them in `~/.config/omarchy/backgrounds/prism-dark/`. A wallpaper without a
 palette gets one the first time you switch to it. To build them all ahead of
 time, run `bin/build-palettes`.
 

@@ -1,10 +1,10 @@
 #!/bin/bash
-# Generate palettes/<background>.toml for every Tokyo Prism background that has none
-# (or all of them with --force). Covers the theme's own and ~/.config/omarchy/backgrounds/tokyo-prism.
+# Generate palettes/<background>.toml for every Prism Dark background that has none
+# (or all of them with --force). Covers the theme's own and ~/.config/omarchy/backgrounds/prism-dark.
 set -u
 T="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$T/palettes"
-for f in "$T"/backgrounds/* "$HOME/.config/omarchy/backgrounds/tokyo-prism"/*; do
+for f in "$T"/backgrounds/* "$HOME/.config/omarchy/backgrounds/prism-dark"/*; do
   [[ -f $f ]] || continue
   out="$T/palettes/${f##*/}.toml"
   [[ ${1:-} != --force && -f $out ]] && continue
