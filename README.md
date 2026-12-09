@@ -18,11 +18,10 @@ separate wallpapers whose names end in `-live`.
 ## Install
 
 ```bash
-omarchy theme install https://github.com/eudunitrwe/omarchy-prism-dark-theme
-~/.config/omarchy/themes/prism-dark/bin/setup
+omarchy theme install https://github.com/eudunitrwe/omarchy-prism-dark-theme && ~/.config/omarchy/themes/prism-dark/bin/setup
 ```
 
-`setup` copies the wallpapers from the themes in `/usr/share/omarchy/themes`.
+The first part installs the theme and switches to it. Then `setup` copies the wallpapers from the themes in `/usr/share/omarchy/themes`.
 The repo doesn't include them, because other artists made them. Then `setup`
 builds any missing palettes and starts the watcher. The watcher needs
 `inotify-tools`.
