@@ -21,10 +21,10 @@ separate wallpapers whose names end in `-live`.
 omarchy theme install https://github.com/eudunitrwe/omarchy-prism-dark-theme && ~/.config/omarchy/themes/prism-dark/bin/setup
 ```
 
-The first part installs the theme and switches to it. Then `setup` copies the wallpapers from the themes in `/usr/share/omarchy/themes`.
-The repo doesn't include them, because other artists made them. Then `setup`
-builds any missing palettes and starts the watcher. The watcher needs
-`inotify-tools`.
+The first part installs the theme and switches to it. Then `setup` copies the
+wallpapers from the themes in `/usr/share/omarchy/themes`, which the repo
+doesn't include because other artists made them. It also builds any missing
+palettes and starts the watcher. The watcher needs `inotify-tools`.
 
 `omarchy theme install` deletes `~/.config/omarchy/themes/prism-dark` if it
 already exists, before cloning.
