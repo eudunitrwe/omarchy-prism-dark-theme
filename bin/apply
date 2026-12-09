@@ -1,0 +1,16 @@
+#!/bin/bash
+# Re-apply Tokyo Prism with the palette of the current background, when Tokyo Prism is the theme.
+set -u
+T="$HOME/.config/omarchy/themes/tokyo-prism"
+STATE="$HOME/.local/state/omarchy/current"
+[[ $(cat "$STATE/theme.name" 2>/dev/null) == tokyo-prism ]] || exit 0
+bg=$(readlink "$STATE/background" 2>/dev/null) || exit 0
+name=${bg##*/}
+palette="$T/palettes/$name.toml"
+if [[ ! -f $palette ]]; then
+  src=$(readlink -f "$STATE/background") && [[ -f $src ]] || exit 0
+  "$T/bin/palette" "$src" "$palette" || exit 1
+fi
+cmp -s "$palette" "$T/colors.toml" && exit 0
+cp "$palette" "$T/colors.toml"
+OMARCHY_THEME_SKIP_BACKGROUND=1 omarchy-theme-set tokyo-prism </dev/null

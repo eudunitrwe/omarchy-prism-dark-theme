@@ -1,0 +1,46 @@
+#!/bin/bash
+# Set up Tokyo Prism after cloning: copy the wallpapers of Omarchy's own themes
+# into backgrounds/ (they are not in the repo), build any missing palettes, and
+# install and start tokyo-prism.service, which recolors the theme on every
+# wallpaper change.
+set -eu
+T="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="${OMARCHY_PATH:-/usr/share/omarchy}/themes"
+
+command -v inotifywait >/dev/null || { echo "Install inotify-tools first: sudo pacman -S inotify-tools" >&2; exit 1; }
+
+mkdir -p "$T/backgrounds/intros"
+for d in "$SRC"/*/backgrounds; do
+  th=${d%/backgrounds}; th=${th##*/}
+  [[ $th == tokyo-night ]] && pre="00-$th" || pre="$th"
+  for f in "$d"/*; do
+    [[ -f $f ]] || continue; b=${f##*/}; [[ $b == omarchy.* ]] && continue
+    cp -n --reflink=auto "$f" "$T/backgrounds/$pre-$b"
+  done
+  for f in "$d"/intros/*; do [[ -f $f ]] && cp -n --reflink=auto "$f" "$T/backgrounds/intros/$pre-${f##*/}"; done
+  for f in "$d"/loops/*; do
+    [[ -f $f ]] || continue; b=${f##*/}
+    cp -n --reflink=auto "$f" "$T/backgrounds/$pre-${b%.*}-live.${b##*.}"
+  done
+done
+echo "backgrounds: $(find "$T/backgrounds" -maxdepth 1 -type f | wc -l)"
+
+"$T/bin/build-palettes"
+
+mkdir -p "$HOME/.config/systemd/user"
+cp "$T/systemd/tokyo-prism.service" "$HOME/.config/systemd/user/"
+systemctl --user daemon-reload
+systemctl --user enable --now tokyo-prism.service
+systemctl --user restart tokyo-prism.service
+
+# Re-apply so the wallpapers just copied are used. Keep the current wallpaper if
+# there is one (right after `omarchy theme install` there is none yet).
+STATE="$HOME/.local/state/omarchy/current"
+if [[ $(cat "$STATE/theme.name" 2>/dev/null) == tokyo-prism ]]; then
+  if [[ -e $STATE/background ]]; then
+    "$T/bin/apply"
+  else
+    omarchy-theme-set tokyo-prism </dev/null
+  fi
+fi
+echo "Tokyo Prism is set up."

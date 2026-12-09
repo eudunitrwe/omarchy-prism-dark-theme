@@ -1,0 +1,11 @@
+#!/bin/bash
+# Watch the background link and recolor Tokyo Prism after every wallpaper change.
+T="$HOME/.config/omarchy/themes/tokyo-prism"
+DIR="$HOME/.local/state/omarchy/current"
+"$T/bin/apply"
+inotifywait -mq -e create,moved_to,attrib --format '%f' "$DIR" | while read -r f; do
+  [[ $f == background ]] || continue
+  # Let a burst of quick wallpaper presses settle, then apply the last one.
+  while read -r -t 0.4 _; do :; done
+  "$T/bin/apply"
+done
