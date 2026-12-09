@@ -2,6 +2,8 @@
 
 An Omarchy theme whose colors change to match the wallpaper.
 
+![Prism Dark with four wallpapers: the accent turns pink, jade green, purple and peach to match each one](preview.jpg)
+
 It has every wallpaper from Omarchy's own themes. Each one gets its own palette,
 always built the same way: a dark navy background, the same lightness steps, and
 the same terminal colors. The wallpaper sets the tint of the backgrounds and the
