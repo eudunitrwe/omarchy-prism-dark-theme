@@ -1,13 +1,13 @@
 # Prism Dark
 
-An Omarchy theme with Tokyo Night's colors that change to match the wallpaper.
+An Omarchy theme whose colors change to match the wallpaper.
 
-It has every wallpaper from Omarchy's own themes, Tokyo Night's first. Each one
-gets its own palette, built the same way as Tokyo Night: a dark navy background,
-the same lightness steps, and Tokyo Night's terminal colors. The wallpaper sets
-the tint of the backgrounds and the text, and the accent color, which comes from
-its most vivid hue. Near-grey wallpapers keep Tokyo Night's own colors. Every
-palette passes Omarchy's contrast checks.
+It has every wallpaper from Omarchy's own themes. Each one gets its own palette,
+always built the same way: a dark navy background, the same lightness steps, and
+the same terminal colors. The wallpaper sets the tint of the backgrounds and the
+text, and the accent color, which comes from its most vivid hue. Near-grey
+wallpapers keep the default navy and blue. Every palette passes Omarchy's
+contrast checks.
 
 When you change the wallpaper with the keyboard shortcut or the picker,
 `prism-dark.service` applies the new wallpaper's palette. Terminals, window

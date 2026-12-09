@@ -1,18 +1,18 @@
 #!/usr/bin/python3 -I
-# Prism Dark: build a Tokyo Night-shaped colors.toml from a wallpaper's colors.
+# Prism Dark: build a colors.toml from a wallpaper's colors.
 #
 #   palette <image-or-video> [out.toml]
 #
-# The structure (lightness steps, contrast, the ANSI colors) is Tokyo Night's.
+# The structure (lightness steps, contrast, the ANSI colors) is fixed.
 # The wallpaper decides the hue the backgrounds and text are tinted with and
-# the accent: its most vivid hue. A near-grey wallpaper keeps Tokyo Night's own.
+# the accent: its most vivid hue. A near-grey wallpaper keeps the default navy and blue.
 import colorsys, math, os, subprocess, sys, tempfile
 
 VIDEO = (".mp4", ".m4v", ".mov", ".webm", ".mkv", ".avi")
-TN_HUE = 235 / 360
-TN_ACCENT_HUE = 221 / 360
+BASE_HUE = 235 / 360
+BASE_ACCENT_HUE = 221 / 360
 
-# Tokyo Night's ANSI colors, kept as they are so code still reads like Tokyo Night.
+# The ANSI colors, kept the same for every wallpaper so code always reads the same.
 ANSI = {
     "red": "#f7768e", "yellow": "#e0af68", "orange": "#eb927b", "green": "#9ece6a",
     "cyan": "#449dab", "blue": "#7aa2f7", "magenta": "#ad8ee6", "brown": "#75493d",
@@ -46,7 +46,7 @@ def analyse(px):
         bins[int(h * 36) % 36] += chroma ** 2 * (0.4 + min(l, 1 - l))
     colorful = wsum / len(px)
     if colorful < 0.025:
-        return TN_HUE, TN_ACCENT_HUE, 0.0
+        return BASE_HUE, BASE_ACCENT_HUE, 0.0
     tint = (math.atan2(sy, sx) / (2 * math.pi)) % 1.0
     smooth = [bins[i - 1] * 0.5 + bins[i] + bins[(i + 1) % 36] * 0.5 for i in range(36)]
     peak = max(range(36), key=lambda i: smooth[i])
@@ -85,9 +85,9 @@ def at_least(h, l, s, against, ratio):
 
 def build(path):
     tint, accent_hue, strength = analyse(pixels(path))
-    # The greys keep Tokyo Night's navy as an anchor: half way from it to the wallpaper's hue.
-    d = ((tint - TN_HUE + 0.5) % 1.0) - 0.5
-    tint = (TN_HUE + d * 0.5) % 1.0
+    # The greys keep the default navy as an anchor: half way from it to the wallpaper's hue.
+    d = ((tint - BASE_HUE + 0.5) % 1.0) - 0.5
+    tint = (BASE_HUE + d * 0.5) % 1.0
     k = 0.45 + 0.55 * strength          # how much of the wallpaper's tint the greys take
     p = {"mode": "dark"}
     p["background"] = hexs(tint, 0.125, 0.19 * k + 0.04)
@@ -101,7 +101,7 @@ def build(path):
     p["foreground"] = at_least(tint, 0.75, 0.35 * k + 0.05, bg, 7.5)
     p["light_foreground"] = at_least(tint, 0.80, 0.45 * k + 0.05, bg, 8.5)
     p["bright_foreground"] = at_least(tint, 0.86, 0.73 * k + 0.08, bg, 10)
-    # Tokyo Night's accent sits at s .89 l .72; yellows and greens read brighter, so pull them down a bit.
+    # The default accent sits at s .89 l .72; yellows and greens read brighter, so pull them down a bit.
     hue_deg = accent_hue * 360
     l_acc = 0.70 if 45 <= hue_deg <= 170 else 0.72
     p["accent"] = at_least(accent_hue, l_acc, 0.85 if strength > 0 else 0.89, bg, 4.5)
