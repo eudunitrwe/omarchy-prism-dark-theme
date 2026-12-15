@@ -2,7 +2,7 @@
 
 An Omarchy theme whose colors change to match the wallpaper.
 
-![Prism Dark with four wallpapers: the accent turns pink, jade green, purple and peach to match each one](preview.jpg)
+![Prism Dark with its four crystal wallpapers: the accent turns violet, mint, blue and peach to match each one](preview.jpg)
 
 It ships with four wallpapers of its own, the same crystal in four colors:
 `prism-dark-1-crystal` (violet), `2-emerald` (mint), `3-azure` (blue) and
