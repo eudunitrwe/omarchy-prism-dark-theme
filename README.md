@@ -4,7 +4,8 @@ An Omarchy theme whose colors change to match the wallpaper.
 
 ![Prism Dark with four wallpapers: the accent turns pink, jade green, purple and peach to match each one](preview.jpg)
 
-It has every wallpaper from Omarchy's own themes. Each one gets its own palette,
+It ships with its own wallpaper, `prism-dark-1-crystal.webp`, and has every
+wallpaper from Omarchy's own themes. Each one gets its own palette,
 always built the same way: a dark navy background, the same lightness steps, and
 the same terminal colors. The wallpaper sets the tint of the backgrounds and the
 text, and the accent color, which comes from its most vivid hue. Near-grey
@@ -25,7 +26,8 @@ omarchy theme install https://github.com/eudunitrwe/omarchy-prism-dark-theme && 
 
 The first part installs the theme and switches to it. Then `setup` copies the
 wallpapers from the themes in `/usr/share/omarchy/themes`, which the repo
-doesn't include because other artists made them. It also builds any missing
+doesn't include because other artists made them. The repo only includes its own
+wallpaper. It also builds any missing
 palettes and starts the watcher. The watcher needs `inotify-tools`.
 
 `omarchy theme install` deletes `~/.config/omarchy/themes/prism-dark` if it

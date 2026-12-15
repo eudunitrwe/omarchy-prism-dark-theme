@@ -1,2 +1,4 @@
-# Copied from Omarchy's own themes by bin/setup.
-/backgrounds/
+# Copied from Omarchy's own themes by bin/setup. Only the theme's own
+# wallpapers (prism-dark-*) are in the repo.
+/backgrounds/*
+!/backgrounds/prism-dark-*
